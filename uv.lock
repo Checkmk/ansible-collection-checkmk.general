@@ -320,13 +320,14 @@ wheels = [
 
 [[package]]
 name = "antsibull-docs"
-version = "2.28.0"
+version = "2.29.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "ansible-pygments" },
     { name = "antsibull-changelog" },
     { name = "antsibull-core" },
+    { name = "antsibull-docs-loader" },
     { name = "antsibull-docs-parser" },
     { name = "antsibull-docutils" },
     { name = "antsibull-fileutils" },
@@ -340,9 +341,9 @@ dependencies = [
     { name = "semantic-version" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/99/0f/98e6b0821023096226c4c988c72cf67ca579a18da97d1c8bea142da03984/antsibull_docs-2.28.0.tar.gz", hash = "sha256:6e1cde199ccbe172fbf47e53cbda448223501a7d8b4f06d1b633d3fc8a5949fc", size = 1601688, upload-time = "2026-10-16T09:34:06.569Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/8f/7901e762174e669f5c68be103a2af8ce6005f27cd2076ff46cfe2fec52ba/antsibull_docs-2.29.2.tar.gz", hash = "sha256:c580fba3354591e4fbf7b68ca4f6871eea30554aa02f839ad9d27bdb1e23f1e3", size = 1986914, upload-time = "2026-11-25T20:21:40.929Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/bb/1bc882bac5d01918debcb39aa12dbce090987f03c8864746eb2e5b6073e8/antsibull_docs-2.28.0-py3-none-any.whl", hash = "sha256:e71ef8c52f517eeec5c0f672b4952cd4f8df55461b9b842b4f2544932ab3ba58", size = 302724, upload-time = "2026-10-16T09:34:00.903Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/01/9b6c15a30241b5c2016cb98661b40d1d02485f694e08af1770c4f9014cc7/antsibull_docs-2.29.2-py3-none-any.whl", hash = "sha256:d8deac4d744bc6b925ab0807d042dacc9881bba5c0fe4e3dff30bf8bb58ec2a7", size = 306288, upload-time = "2026-11-25T20:21:42.458Z" },
 ]
 
 [[package]]
@@ -736,7 +737,7 @@ dev = [
 requires-dist = [
     { name = "ansible-lint", specifier = "==26.11.1" },
     { name = "antsibull-changelog", specifier = "==0.38.0" },
-    { name = "antsibull-docs", specifier = "==2.28.0" },
+    { name = "antsibull-docs", specifier = "==2.29.2" },
     { name = "molecule", specifier = "==26.11.1" },
     { name = "molecule-plugins", extras = ["podman"], specifier = "==26.11.0" },
     { name = "pywinrm", specifier = "==0.5.0" },
