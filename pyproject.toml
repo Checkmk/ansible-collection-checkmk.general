@@ -4,7 +4,7 @@ version = "8.6.1"
 requires-python = ">=3.12"
 dependencies = [
     "antsibull-changelog==0.38.0",
-    "antsibull-docs==2.28.0",
+    "antsibull-docs==2.29.2",
     "ansible-lint==26.11.1",
     "molecule==26.11.1",
     "molecule-plugins[podman]==26.11.0",
