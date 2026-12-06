@@ -240,7 +240,7 @@ wheels = [
 
 [[package]]
 name = "ansible-lint"
-version = "26.11.0"
+version = "26.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-compat" },
@@ -260,9 +260,9 @@ dependencies = [
     { name = "wcmatch" },
     { name = "yamllint" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bc/22/4db7a3ab031c7f08f6b1340df9fbc7b730a2ee25ec21047c1a3da445af0a/ansible_lint-26.11.0.tar.gz", hash = "sha256:74813203aa5450d720c3d86b9d0d4ddc51d30e36ac69e1f0d9f7650f5a3b5dd3", size = 876436, upload-time = "2026-11-05T08:50:53.758Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/61/30/07fcc88e71584f3804b3cd498903f6f71454cb0efe7c084bdd48e9837ff5/ansible_lint-26.11.1.tar.gz", hash = "sha256:4264fcad6c1e9eb4f1d8ee369302d0d908e9397338f3fb20814071cae5ad2d4f", size = 878370, upload-time = "2026-11-25T10:43:04.016Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/74/15896e47ad1087c1549f7d863631d05d661df0123747622e4cdab88c1428/ansible_lint-26.11.0-py3-none-any.whl", hash = "sha256:b778ea87fa873384b373e8c3fe53a06b3acc7b72ac283e2d2070f76fdf9f8358", size = 349253, upload-time = "2026-11-05T08:50:51.623Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/03/966160a4d39059a77233af629c1dc36698178c81551ab898705af62e4d8e/ansible_lint-26.11.1-py3-none-any.whl", hash = "sha256:c1d2c1cec0448ffae4df0d8960114936c403343fe988dccd9e609726fe851ffa", size = 349669, upload-time = "2026-11-25T10:43:02.567Z" },
 ]
 
 [[package]]
@@ -279,10 +279,11 @@ wheels = [
 
 [[package]]
 name = "antsibull-changelog"
-version = "0.37.0"
+version = "0.38.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-types" },
+    { name = "antsibull-docs-loader" },
     { name = "antsibull-docs-parser" },
     { name = "antsibull-docutils", extra = ["unicode"] },
     { name = "antsibull-fileutils" },
@@ -292,9 +293,9 @@ dependencies = [
     { name = "rstcheck" },
     { name = "semantic-version" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fe/cb/404b53665166994de2be129e8714cf82a947e70b45749db2780cd086740f/antsibull_changelog-0.37.0.tar.gz", hash = "sha256:649105fe6ccd4f035688c4e2e580573660712af1e46f8c0d3d8891352ffc7e2e", size = 158153, upload-time = "2026-11-08T13:43:31.204Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/62/4a9aeda694fab17d532dc2c832996008b88cae87f8d7686627ab9a2599fa/antsibull_changelog-0.38.0.tar.gz", hash = "sha256:674989862b8518ad14bb3ba2b149dc4d70f180666102e0f104864efa6f62ae21", size = 163823, upload-time = "2026-11-22T16:05:56.259Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/c0/f59b2a5730ae6eef8b383032a596af0806af534b3cdefd270849303d7ad1/antsibull_changelog-0.37.0-py3-none-any.whl", hash = "sha256:c9fb0e7625b208ae4ea6fe3633bc0dbeb029bcd2a79da36a8ef7f5a256beadc4", size = 77387, upload-time = "2026-11-08T13:43:32.623Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/d3/0dfac6632ec0e2b092180c63685b39e3fa6cefa737f1a607ae38307a27c7/antsibull_changelog-0.38.0-py3-none-any.whl", hash = "sha256:a37d7cd00943e97ed076eb9426a7cd5cd675b247209300ea719948ceaddc9d63", size = 78918, upload-time = "2026-11-22T16:05:54.517Z" },
 ]
 
 [[package]]
@@ -319,13 +320,14 @@ wheels = [
 
 [[package]]
 name = "antsibull-docs"
-version = "2.28.0"
+version = "2.29.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "ansible-pygments" },
     { name = "antsibull-changelog" },
     { name = "antsibull-core" },
+    { name = "antsibull-docs-loader" },
     { name = "antsibull-docs-parser" },
     { name = "antsibull-docutils" },
     { name = "antsibull-fileutils" },
@@ -339,9 +341,21 @@ dependencies = [
     { name = "semantic-version" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/99/0f/98e6b0821023096226c4c988c72cf67ca579a18da97d1c8bea142da03984/antsibull_docs-2.28.0.tar.gz", hash = "sha256:6e1cde199ccbe172fbf47e53cbda448223501a7d8b4f06d1b633d3fc8a5949fc", size = 1601688, upload-time = "2026-10-16T09:34:06.569Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/8f/7901e762174e669f5c68be103a2af8ce6005f27cd2076ff46cfe2fec52ba/antsibull_docs-2.29.2.tar.gz", hash = "sha256:c580fba3354591e4fbf7b68ca4f6871eea30554aa02f839ad9d27bdb1e23f1e3", size = 1986914, upload-time = "2026-11-25T20:21:40.929Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/bb/1bc882bac5d01918debcb39aa12dbce090987f03c8864746eb2e5b6073e8/antsibull_docs-2.28.0-py3-none-any.whl", hash = "sha256:e71ef8c52f517eeec5c0f672b4952cd4f8df55461b9b842b4f2544932ab3ba58", size = 302724, upload-time = "2026-10-16T09:34:00.903Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/01/9b6c15a30241b5c2016cb98661b40d1d02485f694e08af1770c4f9014cc7/antsibull_docs-2.29.2-py3-none-any.whl", hash = "sha256:d8deac4d744bc6b925ab0807d042dacc9881bba5c0fe4e3dff30bf8bb58ec2a7", size = 306288, upload-time = "2026-11-25T20:21:42.458Z" },
+]
+
+[[package]]
+name = "antsibull-docs-loader"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0e/dd/24d279796273c898bdcc0205884ed4c2a3be7999a0696d32c8b77ff12a56/antsibull_docs_loader-1.0.0.tar.gz", hash = "sha256:c1c08623c14d3fc02add4b927678690174f8a082543ea0a48fd61e3647dcd053", size = 58184, upload-time = "2026-11-22T15:24:10.265Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ea/fd/9a6e0f1c87781babc28ef4f8d0088aa4f5b2b7ba490f10d8018d6eafdb9c/antsibull_docs_loader-1.0.0-py3-none-any.whl", hash = "sha256:92ec1647c24e9006efe7bb7525f3087b9ac70c878da2f2a1b105e7485fd7b240", size = 37362, upload-time = "2026-11-22T15:24:11.257Z" },
 ]
 
 [[package]]
@@ -721,10 +735,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ansible-lint", specifier = "==26.11.0" },
-    { name = "antsibull-changelog", specifier = "==0.37.0" },
-    { name = "antsibull-docs", specifier = "==2.28.0" },
-    { name = "molecule", specifier = "==26.11.0" },
+    { name = "ansible-lint", specifier = "==26.11.1" },
+    { name = "antsibull-changelog", specifier = "==0.38.0" },
+    { name = "antsibull-docs", specifier = "==2.29.2" },
+    { name = "molecule", specifier = "==26.11.1" },
     { name = "molecule-plugins", extras = ["podman"], specifier = "==26.11.0" },
     { name = "pywinrm", specifier = "==0.5.0" },
     { name = "yamllint", specifier = "==1.38.0" },
@@ -1123,7 +1137,7 @@ wheels = [
 
 [[package]]
 name = "molecule"
-version = "26.11.0"
+version = "26.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-compat" },
@@ -1138,9 +1152,9 @@ dependencies = [
     { name = "rich" },
     { name = "wcmatch" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/29/40/126b3198761054132f2ee59f89224428e7a10208b395d985d012c8b15d37/molecule-26.11.0.tar.gz", hash = "sha256:706bb3d9a34e1531cfe1cda294974aad4ccba70af3ecb2d434266e0df73b0c09", size = 4734709, upload-time = "2026-11-05T08:52:49.341Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/19/d1/c9e0c748e2158dc58508188bc36ebbc88cdceacdfc7df77fe4b5a90b699c/molecule-26.11.1.tar.gz", hash = "sha256:34035f2852f1c0461539051ec1dd2398492c1e4f370ba507b81a781f322e4147", size = 4737608, upload-time = "2026-11-25T11:16:19.718Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/3a/8b36cd2a705f03e0cf506dbe3bf77c813588d41aae60e23e697fe821a484/molecule-26.11.0-py3-none-any.whl", hash = "sha256:5e48f66e97ce03ba1e9cfdf4a3667db499e960543c91bb62f530c6cd6337dd9b", size = 163665, upload-time = "2026-11-05T08:52:47.333Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/74/b6975aaef1f5a7b0305e8ccc7c922cae07961faeff93fa0c730a8efa6d53/molecule-26.11.1-py3-none-any.whl", hash = "sha256:dcd147fb60bb66c060e0bf6a3eaa18f34433a18254a6f56f25ac254fb7980f64", size = 163664, upload-time = "2026-11-25T11:16:17.719Z" },
 ]
 
 [[package]]
