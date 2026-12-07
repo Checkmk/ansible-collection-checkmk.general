@@ -1,0 +1,3 @@
+bugfixes:
+  - Switch the ``docker-opensuseleap16-ansible`` image from the custom built one by x64-39 to the one by geerlingguy. 
+  - Bump dependencies and Checkmk versions used for testing.
