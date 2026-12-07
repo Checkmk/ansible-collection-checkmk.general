@@ -81,6 +81,10 @@ lookup:activation:
 lookup:bakery:
   - 'Component Name: lookup_bakery'
 
+lookup:downtime:
+  - 'Component Name: lookup_downtime'
+  - 'Component Name: lookup_downtimes'
+
 lookup:folder:
   - 'Component Name: lookup_folder'
   - 'Component Name: lookup_folders'
