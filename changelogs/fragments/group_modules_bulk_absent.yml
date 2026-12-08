@@ -1,0 +1,5 @@
+---
+bugfixes:
+  - Host group, contact group and service group modules - Fix a failing task when
+    ``groups`` is used with ``state=absent`` and none of the groups exist.
+    The modules now report ``changed=false`` instead of returning no result.

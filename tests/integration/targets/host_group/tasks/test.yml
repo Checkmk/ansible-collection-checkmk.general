@@ -171,6 +171,18 @@
     groups: "{{ checkmk_var_host_groups_create }}"
     state: "absent"
 
+- name: "{{ outer_item.version }}.{{ outer_item.edition }} - Bulk delete host groups that are already absent (idempotency)."
+  host_group:
+    server_url: "{{ checkmk_var_server_url }}"
+    site: "{{ outer_item.site }}"
+    api_user: "{{ checkmk_var_api_user }}"
+    api_secret: "{{ checkmk_var_api_secret }}"
+    customer: "{{ checkmk_var_customer | default(omit, true) }}"
+    groups: "{{ checkmk_var_host_groups_create }}"
+    state: "absent"
+  register: __checkmk_var_result_bulk_delete_absent
+  failed_when: __checkmk_var_result_bulk_delete_absent.changed or __checkmk_var_result_bulk_delete_absent.failed
+
 - name: "{{ outer_item.version }}.{{ outer_item.edition }} - Activate."
   activation:
     server_url: "{{ checkmk_var_server_url }}"

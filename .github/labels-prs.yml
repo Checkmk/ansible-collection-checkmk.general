@@ -130,6 +130,12 @@ lookup:bakery:
       - changed-files:
           - any-glob-to-any-file: 'plugins/lookup/bakery.py'
 
+lookup:downtime:
+  - any:
+      - changed-files:
+          - any-glob-to-any-file: 'plugins/lookup/downtime.py'
+          - any-glob-to-any-file: 'plugins/lookup/downtimes.py'
+
 lookup:folder:
   - any:
       - changed-files:

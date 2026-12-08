@@ -53,7 +53,7 @@ build:
 	@echo "Building Collection from current working directory. This can take a while."
 	@uv run ansible-galaxy collection build --force ./
 
-install:
+install: build
 	@uv run ansible-galaxy collection install -f ./checkmk-general-$(VERSION).tar.gz
 
 release: version
