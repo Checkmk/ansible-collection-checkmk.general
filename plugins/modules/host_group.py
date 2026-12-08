@@ -559,6 +559,8 @@ def run_module():
                     + " ".join([el["name"] for el in intersection_list])
                     + " were deleted.",
                 )
+            else:
+                exit_ok(module, "Host groups already absent.")
 
         else:
             exit_failed(module, "Unknown error")
