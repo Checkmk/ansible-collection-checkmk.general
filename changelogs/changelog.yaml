@@ -1953,3 +1953,19 @@ releases:
     release_date: '2026-10-20'
   8.6.1:
     release_date: '2026-11-23'
+  8.6.2:
+    changes:
+      bugfixes:
+      - Host group, contact group and service group modules - Fix a failing task when
+        ``groups`` is used with ``state=absent`` and none of the groups exist. The
+        modules now report ``changed=false`` instead of returning no result.
+      - Roles - Bump default Checkmk version to 2.5.0p23.
+      - dcd module - Report unexpected errors as failed instead of as a successful
+        task.
+      release_summary: Bug fixes for the dcd and group modules.
+    fragments:
+    - build.yml
+    - dcd_error_handling.yml
+    - group_modules_bulk_absent.yml
+    - release_summary.yml
+    release_date: '2026-12-09'

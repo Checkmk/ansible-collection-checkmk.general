@@ -6,7 +6,7 @@
     :trim:
 
 .. meta::
-  :antsibull-docs: 2.28.0
+  :antsibull-docs: 2.29.2
 
 .. Anchors
 
@@ -22,7 +22,7 @@ checkmk.general.ldap_connections lookup -- Get a list of all ldap\_connections
 .. Collection note
 
 .. note::
-    This lookup plugin is part of the `checkmk.general collection <https://galaxy.ansible.com/ui/repo/published/checkmk/general/>`_ (version 8.6.1).
+    This lookup plugin is part of the `checkmk.general collection <https://galaxy.ansible.com/ui/repo/published/checkmk/general/>`_ (version 8.6.2).
 
     It is not included in ``ansible-core``.
     To check whether it is installed, run :code:`ansible-galaxy collection list`.
@@ -67,7 +67,7 @@ Synopsis
 Keyword parameters
 ------------------
 
-This describes keyword parameters of the lookup. These are the values ``key1=value1``, ``key2=value2`` and so on in the following
+This describes keyword parameters of the lookup plugin. These are the values ``key1=value1``, ``key2=value2`` and so on in the following
 examples: ``lookup('checkmk.general.ldap_connections', key1=value1, key2=value2, ...)`` and ``query('checkmk.general.ldap_connections', key1=value1, key2=value2, ...)``
 
 .. tabularcolumns:: \X{1}{3}\X{2}{3}
