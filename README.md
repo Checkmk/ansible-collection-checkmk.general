@@ -26,8 +26,8 @@ Refer to [USAGE.md](https://github.com/Checkmk/ansible-collection-checkmk.genera
 ## :electric_plug: Dependencies
 
  - [ansible.posix](https://github.com/ansible-collections/ansible.posix)
- - [ansible.windows](https://github.com/ansible-collections/ansible.windows)
  - [community.general](https://github.com/ansible-collections/community.general)
+ - [ansible.windows](https://github.com/ansible-collections/ansible.windows)
 
 Although the Ansible project notes, that collections should have no or very little dependencies, we want to make sure the  collection works for you out of the box. Currently we only depend on very basic collections, which are most likely already installed in your environment. For version constraints, see [galaxy.yml](galaxy.yml).
 

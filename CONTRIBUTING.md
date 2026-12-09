@@ -168,8 +168,10 @@ the following needs to be done:
 1. Create a pull request from `devel` into `main` with the following naming scheme: `Release X.Y.Z`.
 2. Choose and note which feature pull request you want to include in this release.
 3. Check the GitHub Workflows for [EOL Ansible and Python versions and add new releases](https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html#ansible-core-support-matrix).
-    The ansible-core test matrix is an explicit `include:` list, duplicated in `_template-ans-int-test.yaml`, `_template-ans-unit-test.yaml` and `ansible-sanity-tests.yaml`.
-    Each leg uses a compatible-release range like `ansible-core~=2.21.0`, so patch releases are picked up without changes. Update all three lists together when adding or dropping a release line, keep the oldest line in line with `requires_ansible` in `meta/runtime.yml`, and update `ansible_versions` in `scripts/release.sh`, which feeds `SUPPORT.md`.
+    The ansible-core test matrix is an explicit `include:` list in `_template-ans-int-test.yaml`, `_template-ans-unit-test.yaml` and `ansible-sanity-tests.yaml`.
+    Each leg uses a compatible-release range like `ansible-core~=2.21.0`, so patch releases are picked up without changes.
+    The integration and unit test templates list the same release lines as `ansible_versions` in `scripts/release.sh`, which feeds `SUPPORT.md`. This keeps the expensive tests light. Update them together when adding or dropping a release line, and keep the oldest line in line with `requires_ansible` in `meta/runtime.yml` (currently 2.16, for RHEL compatibility).
+    The sanity workflow additionally covers every release line in between, because sanity runs are cheap. Extend its range whenever the oldest or newest line changes.
 4. The following tasks are automated in `scripts/release.sh`. Feel free to use the script, but double-check the result!
     1. Update the collection version in `galaxy.yml` and `requirements.yml`. Look for the string `version:`.
     2. Check the integration and molecule tests for up-to-date Checkmk versions and update if necessary.

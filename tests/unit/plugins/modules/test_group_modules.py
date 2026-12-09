@@ -214,3 +214,73 @@ def test_bulk_update_with_an_explicit_null_title_uses_the_name(name, _domain_typ
     entries = _call_bulk(name, "update_%ss", [{"name": "mygroup", "title": None}])
 
     assert entries == [{"name": "mygroup", "attributes": {"alias": "mygroup"}}]
+
+
+# ---------------------------------------------------------------------------
+# Bulk delete (the `groups:` option with `state: absent`)
+# ---------------------------------------------------------------------------
+
+
+class _ModuleExit(Exception):
+    """Stands in for the SystemExit that exit_json/fail_json raise."""
+
+
+def _run_bulk_delete(plugin, current_groups, groups):
+    """Run run_module() for a bulk delete against a given set of existing groups.
+
+    AnsibleModule itself is replaced so the test does not depend on how a given
+    ansible-core version feeds params to modules.
+    """
+    module_under_test = importlib.import_module(
+        "ansible_collections.checkmk.general.plugins.modules.%s" % plugin
+    )
+    module = _module(
+        server_url="http://myserver/",
+        site="mysite",
+        api_user="automation",
+        api_secret="secret",
+        groups=groups,
+        state="absent",
+    )
+    module.exit_json.side_effect = _ModuleExit
+    module.fail_json.side_effect = _ModuleExit
+    # contact_group feeds this to its logger, which compares it to integers.
+    module._verbosity = 0
+
+    get_current = "get_current_%ss" % plugin
+    with patch.object(module_under_test, "AnsibleModule", return_value=module):
+        with patch.object(module_under_test, get_current, return_value=current_groups):
+            with patch.object(module_under_test, "fetch_url") as fetch_url:
+                fetch_url.return_value = (None, {"status": 204})
+                with pytest.raises(_ModuleExit):
+                    module_under_test.run_module()
+
+    module.fail_json.assert_not_called()
+    module.exit_json.assert_called_once()
+    return module.exit_json.call_args.kwargs, fetch_url
+
+
+@pytest.mark.parametrize("name, _domain_type", GROUP_MODULES)
+def test_bulk_delete_of_absent_groups_is_unchanged(name, _domain_type):
+    """Deleting groups that are already gone must exit cleanly, not fall through.
+
+    The absent branch only handled a non-empty intersection, so run_module()
+    returned without calling exit_json and Ansible saw no module result.
+    """
+    result, fetch_url = _run_bulk_delete(name, [], [{"name": "gone"}])
+
+    assert result["changed"] is False
+    fetch_url.assert_not_called()
+
+
+@pytest.mark.parametrize("name, _domain_type", GROUP_MODULES)
+def test_bulk_delete_of_existing_groups_deletes_only_those(name, _domain_type):
+    result, fetch_url = _run_bulk_delete(
+        name,
+        [{"name": "here", "title": "here"}],
+        [{"name": "here"}, {"name": "gone"}],
+    )
+
+    assert result["changed"] is True
+    fetch_url.assert_called_once()
+    assert json.loads(fetch_url.call_args.args[2])["entries"] == ["here"]
