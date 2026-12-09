@@ -1,5 +1,5 @@
 .. meta::
-  :antsibull-docs: 2.28.0
+  :antsibull-docs: 2.29.2
 
 
 .. _plugins_in_checkmk.general:
@@ -7,7 +7,7 @@
 Checkmk.General
 ===============
 
-Collection version 8.6.1
+Collection version 8.6.2
 
 .. contents::
    :local:

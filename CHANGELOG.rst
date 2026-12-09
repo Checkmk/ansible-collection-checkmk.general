@@ -4,6 +4,21 @@ checkmk.general Release Notes
 
 .. contents:: Topics
 
+v8.6.2
+======
+
+Release Summary
+---------------
+
+Bug fixes for the dcd and group modules.
+
+Bugfixes
+--------
+
+- Host group, contact group and service group modules - Fix a failing task when ``groups`` is used with ``state=absent`` and none of the groups exist. The modules now report ``changed=false`` instead of returning no result.
+- Roles - Bump default Checkmk version to 2.5.0p23.
+- dcd module - Report unexpected errors as failed instead of as a successful task.
+
 v8.6.1
 ======
 
