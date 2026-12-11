@@ -35,6 +35,7 @@ __checkmk_server_stable_os:
   - Ubuntu-20
   - Ubuntu-22
   - Ubuntu-24
+  - Ubuntu-26
 
 ## Basic Configuration
 checkmk_server_version: "2.5.0p23"
