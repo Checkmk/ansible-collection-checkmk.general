@@ -226,6 +226,9 @@ from ansible_collections.checkmk.general.plugins.module_utils.utils import (
     base_argument_spec,
     exit_module,
 )
+from ansible_collections.checkmk.general.plugins.module_utils.version import (
+    CheckmkVersion,
+)
 
 BUILTIN_ROLES = ("admin", "user", "guest", "agent_registration", "no_permissions")
 VALID_PERMISSION_VALUES = frozenset(("yes", "no", "default"))
@@ -265,6 +268,15 @@ class RoleAPI(CheckmkAPI):
             endpoint="/objects/user_role/%s" % self.name,
             method="GET",
         )
+        self._verify_based_on()
+
+    def _verify_based_on(self):
+        # The based_role: "no_permissons" is only available >= 2.5.0
+        if self.based_on == "no_permissions" and self.getversion()  < CheckmkVersion("2.5.0"):
+            self.module.fail_json(
+                msg=f" {self.based_on} ERROR: no_permissons role is only available >= 2.5.0"
+            )
+
 
     def _build_edit_data(self):
         data = {}
