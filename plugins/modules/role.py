@@ -43,7 +43,7 @@ options:
               a new custom role.
             - This parameter is ignored when updating an existing role.
         type: str
-        choices: ["admin", "user", "guest", "agent_registration"]
+        choices: ["admin", "user", "guest", "agent_registration", "no_permissions"]
     permissions:
         description:
             - A dictionary of permissions to set on the role.
@@ -54,7 +54,7 @@ options:
               interpreted as booleans and will be rejected.
             - The value C(default) reverts a permission to the base role's
               setting. It is only valid for custom roles. For built-in roles
-              (C(admin), C(user), C(guest), C(agent_registration)) use
+              (C(admin), C(user), C(guest), C(agent_registration), C(no_permissions)) use
               C(yes) or C(no) explicitly.
             - Permissions not listed here will remain unchanged.
             - You can find the internal permission IDs in the Checkmk
@@ -227,7 +227,7 @@ from ansible_collections.checkmk.general.plugins.module_utils.utils import (
     exit_module,
 )
 
-BUILTIN_ROLES = ("admin", "user", "guest", "agent_registration")
+BUILTIN_ROLES = ("admin", "user", "guest", "agent_registration", "no_permissions")
 VALID_PERMISSION_VALUES = frozenset(("yes", "no", "default"))
 
 # 404 is not failed for GET — we use it to detect absence.
