@@ -1969,3 +1969,15 @@ releases:
     - group_modules_bulk_absent.yml
     - release_summary.yml
     release_date: '2026-12-09'
+  8.6.3:
+    changes:
+      minor_changes:
+      - Agent role - Add support for Ubuntu 26.04 LTS.
+      - Agent role - Bump the default Checkmk version to 2.5.0p24
+      - Server role - Add support for Ubuntu 26.04 LTS.
+      - Server role - Bump the default Checkmk version to 2.5.0p24
+      release_summary: Support for Ubuntu 26 is here!
+    fragments:
+    - release_summary.yml
+    - roles.yml
+    release_date: '2026-12-16'

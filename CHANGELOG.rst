@@ -4,6 +4,22 @@ checkmk.general Release Notes
 
 .. contents:: Topics
 
+v8.6.3
+======
+
+Release Summary
+---------------
+
+Support for Ubuntu 26 is here!
+
+Minor Changes
+-------------
+
+- Agent role - Add support for Ubuntu 26.04 LTS.
+- Agent role - Bump the default Checkmk version to 2.5.0p24
+- Server role - Add support for Ubuntu 26.04 LTS.
+- Server role - Bump the default Checkmk version to 2.5.0p24
+
 v8.6.2
 ======
 
