@@ -7,7 +7,7 @@
 Checkmk.General
 ===============
 
-Collection version 8.6.2
+Collection version 8.6.3
 
 .. contents::
    :local:
