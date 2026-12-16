@@ -1,0 +1,6 @@
+---
+minor_changes:
+  - Server role - Add support for Ubuntu 26.04 LTS.
+  - Agent role - Add support for Ubuntu 26.04 LTS.
+  - Server role - Bump the default Checkmk version to 2.5.0p24
+  - Agent role - Bump the default Checkmk version to 2.5.0p24
