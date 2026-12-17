@@ -1,0 +1,33 @@
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+name: Module Utils Unit Tests
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 0"
+  pull_request:
+    paths:
+      - ".github/workflows/_template-ans-unit-test.yaml"
+      - ".github/workflows/ans-unit-test-module_utils.yaml"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/module_utils/**"
+  push:
+    paths:
+      - ".github/workflows/_template-ans-unit-test.yaml"
+      - ".github/workflows/ans-unit-test-module_utils.yaml"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/module_utils/**"
+
+jobs:
+
+  units:
+    name: "Unit Tests"
+    uses: ./.github/workflows/_template-ans-unit-test.yaml
+    with:
+      target: tests/unit/plugins/module_utils/
