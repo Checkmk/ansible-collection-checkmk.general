@@ -2,7 +2,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-name: Module Group Unit Tests
+name: Module Groups Unit Tests
 
 permissions:
   contents: read
@@ -12,16 +12,18 @@ on:
   schedule:
     - cron: '0 0 * * 0'
   pull_request:
-    branches:
-      - main
-      - devel
     paths:
+      - '.github/workflows/_template-ans-unit-test.yaml'
+      - '.github/workflows/ans-unit-test-groups.yaml'
       - 'plugins/modules/contact_group.py'
       - 'plugins/modules/host_group.py'
       - 'plugins/modules/service_group.py'
+      - 'plugins/module_utils/**'
+      - 'tests/unit/plugins/module_utils/**'
       - 'tests/unit/plugins/modules/test_group_modules.py'
   push:
     paths:
+      - '.github/workflows/_template-ans-unit-test.yaml'
       - '.github/workflows/ans-unit-test-groups.yaml'
       - 'plugins/modules/contact_group.py'
       - 'plugins/modules/host_group.py'
@@ -32,8 +34,8 @@ on:
 
 jobs:
 
-  integration:
+  units:
     name: "Unit Tests"
     uses: ./.github/workflows/_template-ans-unit-test.yaml
     with:
-      testpath: tests/unit/plugins/modules/test_group_modules.py
+      target: tests/unit/plugins/modules/test_group_modules.py

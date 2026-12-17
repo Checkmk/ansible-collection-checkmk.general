@@ -12,13 +12,16 @@ on:
   schedule:
     - cron: '0 0 * * 0'
   pull_request:
-    branches:
-      - main
-      - devel
     paths:
+      - '.github/workflows/_template-ans-unit-test.yaml'
+      - '.github/workflows/ans-unit-test-role.yaml'
       - 'plugins/modules/role.py'
+      - 'plugins/module_utils/**'
+      - 'tests/unit/plugins/module_utils/**'
+      - 'tests/unit/plugins/modules/test_role.py'
   push:
     paths:
+      - '.github/workflows/_template-ans-unit-test.yaml'
       - '.github/workflows/ans-unit-test-role.yaml'
       - 'plugins/modules/role.py'
       - 'plugins/module_utils/**'
@@ -27,8 +30,8 @@ on:
 
 jobs:
 
-  integration:
+  units:
     name: "Unit Tests"
     uses: ./.github/workflows/_template-ans-unit-test.yaml
     with:
-      testpath: tests/unit/plugins/modules/test_role.py
+      target: tests/unit/plugins/modules/test_role.py

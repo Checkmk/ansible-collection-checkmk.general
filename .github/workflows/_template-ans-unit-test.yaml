@@ -1,7 +1,7 @@
 # Resources:
 # - About reusable workflows: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
 # - Template for this file: https://github.com/ansible-collections/collection_template/blob/main/.github/workflows/ansible-test.yml
-# - About Ansible integration tests: https://docs.ansible.com/ansible/latest/dev_guide/testing_integration.html
+# - About Ansible unit tests: https://docs.ansible.com/ansible/latest/dev_guide/testing_units.html
 
 name: Template for Ansible Unit Tests
 
@@ -11,7 +11,8 @@ permissions:
 on:
   workflow_call:
     inputs:
-      testpath:
+      target:
+        description: "Unit test path, relative to the collection root."
         required: true
         type: string
 
@@ -57,5 +58,5 @@ jobs:
           uv pip install --python "$RUNNER_TEMP/ansible-venv" '${{ matrix.core }}'
 
       - name: "Run unit test."
-        run: $ANSIBLE_VENV/bin/ansible-test units ${{ inputs.testpath}} -v --color --python ${{ matrix.python }} --docker default
+        run: $ANSIBLE_VENV/bin/ansible-test units '${{ inputs.target }}' -v --color --python ${{ matrix.python }} --docker default
         working-directory: ./ansible_collections/checkmk/general
