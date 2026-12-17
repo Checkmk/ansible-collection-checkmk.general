@@ -10,7 +10,7 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   pull_request:
     branches:
       - main
@@ -18,14 +18,14 @@ on:
     types:
       - opened
     paths:
-      - 'plugins/modules/notification.py'
+      - "plugins/modules/notification.py"
   push:
     paths:
-      - '.github/workflows/ans-int-test-notification.yaml'
-      - 'plugins/modules/notification.py'
-      - 'plugins/module_utils/**'
-      - 'tests/integration/targets/setup_checkmk/**'
-      - 'tests/integration/targets/notification/**'
+      - ".github/workflows/ans-int-test-notification.yaml"
+      - "plugins/modules/notification.py"
+      - "plugins/module_utils/**"
+      - "tests/integration/targets/setup_checkmk/**"
+      - "tests/integration/targets/notification/**"
 
 jobs:
 

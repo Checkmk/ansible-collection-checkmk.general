@@ -10,27 +10,27 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   pull_request:
     paths:
-      - '.github/workflows/_template-ans-unit-test.yaml'
-      - '.github/workflows/ans-unit-test-groups.yaml'
-      - 'plugins/modules/contact_group.py'
-      - 'plugins/modules/host_group.py'
-      - 'plugins/modules/service_group.py'
-      - 'plugins/module_utils/**'
-      - 'tests/unit/plugins/module_utils/**'
-      - 'tests/unit/plugins/modules/test_group_modules.py'
+      - ".github/workflows/_template-ans-unit-test.yaml"
+      - ".github/workflows/ans-unit-test-groups.yaml"
+      - "plugins/modules/contact_group.py"
+      - "plugins/modules/host_group.py"
+      - "plugins/modules/service_group.py"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/module_utils/**"
+      - "tests/unit/plugins/modules/test_group_modules.py"
   push:
     paths:
-      - '.github/workflows/_template-ans-unit-test.yaml'
-      - '.github/workflows/ans-unit-test-groups.yaml'
-      - 'plugins/modules/contact_group.py'
-      - 'plugins/modules/host_group.py'
-      - 'plugins/modules/service_group.py'
-      - 'plugins/module_utils/**'
-      - 'tests/unit/plugins/module_utils/**'
-      - 'tests/unit/plugins/modules/test_group_modules.py'
+      - ".github/workflows/_template-ans-unit-test.yaml"
+      - ".github/workflows/ans-unit-test-groups.yaml"
+      - "plugins/modules/contact_group.py"
+      - "plugins/modules/host_group.py"
+      - "plugins/modules/service_group.py"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/module_utils/**"
+      - "tests/unit/plugins/modules/test_group_modules.py"
 
 jobs:
 

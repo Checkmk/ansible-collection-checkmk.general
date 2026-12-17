@@ -12,7 +12,7 @@ permissions:
 
 on:
   schedule:
-  - cron: '38 3 * * *'
+  - cron: "38 3 * * *"
 
 jobs:
   stale:
@@ -26,11 +26,11 @@ jobs:
     - uses: actions/stale@v11
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
-        stale-issue-message: 'This issue has been stale for 60 days. It will close in 7 days.'
-        stale-pr-message: 'This pull request has been stale for 60 days. It will close in 7 days.'
+        stale-issue-message: "This issue has been stale for 60 days. It will close in 7 days."
+        stale-pr-message: "This pull request has been stale for 60 days. It will close in 7 days."
         days-before-stale: 60
         days-before-close: 7
-        stale-issue-label: 'stale'
-        stale-pr-label: 'stale'
-        exempt-issue-labels: 'upstream, never-stale'
-        exempt-pr-labels: 'upstream, never-stale'
+        stale-issue-label: "stale"
+        stale-pr-label: "stale"
+        exempt-issue-labels: "upstream, never-stale"
+        exempt-pr-labels: "upstream, never-stale"

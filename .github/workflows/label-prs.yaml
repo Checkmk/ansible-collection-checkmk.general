@@ -7,12 +7,12 @@ permissions:
 on:
   pull_request_target:
     paths:
-      - '.github/labels-prs.yml'
-      - '.github/workflows/label-prs.yaml'
-      - 'changelogs/**'
-      - 'docs/**'
-      - 'plugins/**'
-      - 'roles/**'
+      - ".github/labels-prs.yml"
+      - ".github/workflows/label-prs.yaml"
+      - "changelogs/**"
+      - "docs/**"
+      - "plugins/**"
+      - "roles/**"
 
 jobs:
   label:

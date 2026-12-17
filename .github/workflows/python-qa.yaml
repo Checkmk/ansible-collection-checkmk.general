@@ -6,16 +6,16 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: "0 3 * * *"
   push:
     paths:
-      - '.github/workflows/python-qa.yaml'
-      - 'pyproject.toml'
-      - '**.py'
+      - ".github/workflows/python-qa.yaml"
+      - "pyproject.toml"
+      - "**.py"
   pull_request:
     paths:
-      - 'pyproject.toml'
-      - '**.py'
+      - "pyproject.toml"
+      - "**.py"
 jobs:
   run-qa:
     name: Run QA
