@@ -12,11 +12,11 @@ jobs:
   label:
     runs-on: ubuntu-24.04
     steps:
-    - name: "Label Issues."
-      uses: github/issue-labeler@v3.5
-      with:
-        configuration-path: .github/labels-issues.yml
-        include-title: 1
-        repo-token: ${{ github.token }}
-        enable-versioned-regex: 0
-        sync-labels: 0
+      - name: "Label Issues."
+        uses: github/issue-labeler@v3.5
+        with:
+          configuration-path: .github/labels-issues.yml
+          include-title: 1
+          repo-token: ${{ github.token }}
+          enable-versioned-regex: 0
+          sync-labels: 0
