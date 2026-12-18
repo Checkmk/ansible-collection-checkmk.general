@@ -170,11 +170,12 @@ You can also run a subset by mentioning them as follows. See `tests/unit/plugins
 
 ### Molecule
 
-To test our roles, we use [Molecule](https://www.jeffgeerling.com/blog/2018/testing-your-ansible-roles-molecule). It can be installed using the `requirements.txt` in this project or manually. The tests are crafted by the maintainers of the respective role to reflect real world scenarios a role would be used in. To run the tests, you need to navigate to the role directory and choose a scenario. At the time of writing those are named after the supported Checkmk versions: `2.2.0`and `2.3.0`.
+To test our roles, we use [Molecule](https://www.jeffgeerling.com/blog/2018/testing-your-ansible-roles-molecule) with the Podman driver, so Podman needs to be installed (see [Container runtime](#container-runtime)). Molecule is installed with the other development tools by `uv sync`. The tests are crafted by the maintainers of the respective role to reflect real world scenarios a role would be used in. To run the tests, you need to navigate to the role directory and choose a scenario. They are named after the supported Checkmk versions: `2.3`, `2.4` and `2.5`. The `default` scenario points to the newest one.
 
     cd roles/server/
-    uv run molecule test -s 2.2.0
-    uv run molecule test -s 2.3.0
+    uv run molecule test -s 2.3
+    uv run molecule test -s 2.4
+    uv run molecule test -s 2.5
 
 ## Releasing this collection
 
