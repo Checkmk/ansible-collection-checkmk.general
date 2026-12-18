@@ -1,0 +1,37 @@
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+name: Lookup Modules Unit Tests
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 0"
+  pull_request:
+    paths:
+      - ".github/workflows/_template-ans-unit-test.yaml"
+      - ".github/workflows/ans-unit-test-lookups.yaml"
+      - "plugins/lookup/**"
+      - "plugins/doc_fragments/common_lookup.py"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/lookup/**"
+  push:
+    paths:
+      - ".github/workflows/_template-ans-unit-test.yaml"
+      - ".github/workflows/ans-unit-test-lookups.yaml"
+      - "plugins/lookup/**"
+      - "plugins/doc_fragments/common_lookup.py"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/lookup/**"
+
+jobs:
+
+  units:
+    name: "Unit Tests"
+    uses: ./.github/workflows/_template-ans-unit-test.yaml
+    with:
+      target: tests/unit/plugins/lookup/

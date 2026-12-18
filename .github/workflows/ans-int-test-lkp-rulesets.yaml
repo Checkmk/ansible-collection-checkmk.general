@@ -10,7 +10,7 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   pull_request:
     branches:
       - main
@@ -18,16 +18,16 @@ on:
     types:
       - opened
     paths:
-      - 'plugins/lookup/ruleset.py'
-      - 'plugins/lookup/rulesets.py'
+      - "plugins/lookup/ruleset.py"
+      - "plugins/lookup/rulesets.py"
   push:
     paths:
-      - '.github/workflows/ans-int-test-lkp-rulesets.yaml'
-      - 'plugins/lookup/ruleset.py'
-      - 'plugins/lookup/rulesets.py'
-      - 'plugins/module_utils/**'
-      - 'tests/integration/targets/setup_checkmk/**'
-      - 'tests/integration/targets/lookup_rulesets/**'
+      - ".github/workflows/ans-int-test-lkp-rulesets.yaml"
+      - "plugins/lookup/ruleset.py"
+      - "plugins/lookup/rulesets.py"
+      - "plugins/module_utils/**"
+      - "tests/integration/targets/setup_checkmk/**"
+      - "tests/integration/targets/lookup_rulesets/**"
 
 jobs:
 
