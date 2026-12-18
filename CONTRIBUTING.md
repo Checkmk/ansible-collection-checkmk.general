@@ -136,11 +136,11 @@ We recommend using the `--docker` option (see [Container runtime](#container-run
 
 To run the tests locally, use the following command in the project root:
 
-    ansible-test sanity --docker
+    uv run ansible-test sanity --docker
 
 You can also run a subset by mentioning them as follows. See `ansible-test sanity --list-tests` for available tests. We strongly recommend to run all tests though.
 
-    ansible-test sanity $TEST_CASE --docker
+    uv run ansible-test sanity $TEST_CASE --docker
 
 ### Integration
 
@@ -149,11 +149,11 @@ We strongly recommend using the `--docker` option (see [Container runtime](#cont
 
 To run all tests locally, use the following command in the project root:
 
-    ansible-test integration --docker
+    uv run ansible-test integration --docker
 
 You can also run a subset by mentioning them as follows. See `tests/integration/targets` for potential test targets.
 
-    ansible-test integration $TEST_CASE --docker
+    uv run ansible-test integration $TEST_CASE --docker
 
 ### Unit
 
@@ -162,19 +162,19 @@ We strongly recommend using the `--docker` option (see [Container runtime](#cont
 
 To run all tests locally, use the following command in the project root:
 
-    ansible-test units --docker
+    uv run ansible-test units --docker
 
 You can also run a subset by mentioning them as follows. See `tests/unit/plugins` for potential test targets.
 
-    ansible-test units --docker tests/unit/plugins/inventory/test_checkmk.py
+    uv run ansible-test units tests/unit/plugins/inventory/test_checkmk.py --docker
 
 ### Molecule
 
 To test our roles, we use [Molecule](https://www.jeffgeerling.com/blog/2018/testing-your-ansible-roles-molecule). It can be installed using the `requirements.txt` in this project or manually. The tests are crafted by the maintainers of the respective role to reflect real world scenarios a role would be used in. To run the tests, you need to navigate to the role directory and choose a scenario. At the time of writing those are named after the supported Checkmk versions: `2.2.0`and `2.3.0`.
 
     cd roles/server/
-    molecule test -s 2.2.0
-    molecule test -s 2.3.0
+    uv run molecule test -s 2.2.0
+    uv run molecule test -s 2.3.0
 
 ## Releasing this collection
 
