@@ -11,7 +11,7 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   pull_request:
     branches:
       - main
@@ -19,14 +19,14 @@ on:
     types:
       - opened
     paths:
-      - 'plugins/inventory/checkmk.py'
+      - "plugins/inventory/checkmk.py"
   push:
     paths:
-      - '.github/workflows/ans-int-test-inventory.yaml'
-      - 'plugins/inventory/checkmk.py'
-      - 'plugins/module_utils/**'
-      - 'tests/integration/targets/setup_checkmk/**'
-      - 'tests/integration/targets/inventory_checkmk/**'
+      - ".github/workflows/ans-int-test-inventory.yaml"
+      - "plugins/inventory/checkmk.py"
+      - "plugins/module_utils/**"
+      - "tests/integration/targets/setup_checkmk/**"
+      - "tests/integration/targets/inventory_checkmk/**"
 
 jobs:
 

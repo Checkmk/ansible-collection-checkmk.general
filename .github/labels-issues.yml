@@ -1,117 +1,117 @@
 ---
 bug:
-  - '\[BUG\]'
+  - "\\[BUG\\]"
 
 feedback:
-  - '\[FEED\]'
+  - "\\[FEED\\]"
 
 role:server:
-  - 'Component Name: server'
+  - "Component Name: server"
 
 role:agent:
-  - 'Component Name: agent'
+  - "Component Name: agent"
 
 inventory:
-  - 'Component Name: inventory'
+  - "Component Name: inventory"
 
 module:activation:
-  - 'Component Name: activation'
+  - "Component Name: activation"
 
 module:aux_tag:
-  - 'Component Name: aux_tag'
+  - "Component Name: aux_tag"
 
 module:bakery:
-  - 'Component Name: bakery'
+  - "Component Name: bakery"
 
 module:contact_group:
-  - 'Component Name: contact_group'
+  - "Component Name: contact_group"
 
 module:dcd:
-  - 'Component Name: dcd'
+  - "Component Name: dcd"
 
 module:discovery:
-  - 'Component Name: discovery'
+  - "Component Name: discovery"
 
 module:downtime:
-  - 'Component Name: downtime'
+  - "Component Name: downtime"
 
 module:folder:
-  - 'Component Name: folder'
+  - "Component Name: folder"
 
 module:host:
-  - 'Component Name: host'
+  - "Component Name: host"
 
 module:host_group:
-  - 'Component Name: host_group'
+  - "Component Name: host_group"
 
 module:ldap:
-  - 'Component Name: ldap'
+  - "Component Name: ldap"
 
 module:notification:
-  - 'Component Name: notification'
+  - "Component Name: notification"
 
 module:password:
-  - 'Component Name: password'
+  - "Component Name: password"
 
 module:role:
-  - 'Component Name: role'
+  - "Component Name: role"
 
 module:rule:
-  - 'Component Name: rule'
+  - "Component Name: rule"
 
 module:service_group:
-  - 'Component Name: service_group'
+  - "Component Name: service_group"
 
 module:site:
-  - 'Component Name: site'
+  - "Component Name: site"
 
 module:tag_group:
-  - 'Component Name: tag_group'
+  - "Component Name: tag_group"
 
 module:timeperiod:
-  - 'Component Name: timeperiod'
+  - "Component Name: timeperiod"
 
 module:user:
-  - 'Component Name: user'
+  - "Component Name: user"
 
 lookup:activation:
-  - 'Component Name: lookup_activation'
-  - 'Component Name: lookup_activations'
+  - "Component Name: lookup_activation"
+  - "Component Name: lookup_activations"
 
 lookup:bakery:
-  - 'Component Name: lookup_bakery'
+  - "Component Name: lookup_bakery"
 
 lookup:downtime:
-  - 'Component Name: lookup_downtime'
-  - 'Component Name: lookup_downtimes'
+  - "Component Name: lookup_downtime"
+  - "Component Name: lookup_downtimes"
 
 lookup:folder:
-  - 'Component Name: lookup_folder'
-  - 'Component Name: lookup_folders'
+  - "Component Name: lookup_folder"
+  - "Component Name: lookup_folders"
 
 lookup:host:
-  - 'Component Name: lookup_host'
-  - 'Component Name: lookup_hosts'
+  - "Component Name: lookup_host"
+  - "Component Name: lookup_hosts"
 
 lookup:ldap_connection:
-  - 'Component Name: lookup_ldap_connection'
-  - 'Component Name: lookup_ldap_connections'
+  - "Component Name: lookup_ldap_connection"
+  - "Component Name: lookup_ldap_connections"
 
 lookup:role:
-  - 'Component Name: lookup_role'
-  - 'Component Name: lookup_roles'
+  - "Component Name: lookup_role"
+  - "Component Name: lookup_roles"
 
 lookup:rule:
-  - 'Component Name: lookup_rule'
-  - 'Component Name: lookup_rules'
+  - "Component Name: lookup_rule"
+  - "Component Name: lookup_rules"
 
 lookup:ruleset:
-  - 'Component Name: lookup_ruleset'
-  - 'Component Name: lookup_rulesets'
+  - "Component Name: lookup_ruleset"
+  - "Component Name: lookup_rulesets"
 
 lookup:site:
-  - 'Component Name: lookup_site'
-  - 'Component Name: lookup_sites'
+  - "Component Name: lookup_site"
+  - "Component Name: lookup_sites"
 
 lookup:version:
-  - 'Component Name: lookup_version'
+  - "Component Name: lookup_version"
