@@ -50,8 +50,11 @@ options:
         required: false
     update_attributes:
         description:
-            - The update_attributes of your host as described in the API documentation.
+            - The update_attributes of your folder as described in the API documentation.
               This will only update the given attributes.
+              With I(extended_functionality), nested values such as C(labels) are merged
+              with the current values. When updating credentials, supply all required
+              secrets because Checkmk omits them from GET responses.
               As of Check MK v2.2.0p7 and v2.3.0b1, simultaneous use of I(attributes),
               I(remove_attributes), and I(update_attributes) is no longer supported.
         type: raw
@@ -253,7 +256,7 @@ import sys
 import traceback
 
 from ansible.module_utils.basic import AnsibleModule, missing_required_lib
-from ansible.module_utils.common.dict_transformations import dict_merge, recursive_diff
+from ansible.module_utils.common.dict_transformations import recursive_diff
 from ansible.module_utils.common.validation import check_type_list
 from ansible_collections.checkmk.general.plugins.module_utils.api import CheckmkAPI
 from ansible_collections.checkmk.general.plugins.module_utils.logger import Logger
@@ -261,6 +264,7 @@ from ansible_collections.checkmk.general.plugins.module_utils.types import RESUL
 from ansible_collections.checkmk.general.plugins.module_utils.utils import (
     base_argument_spec,
     exit_module,
+    merge_update_attributes,
 )
 from ansible_collections.checkmk.general.plugins.module_utils.version import (
     CheckmkVersion,
@@ -407,7 +411,7 @@ class FolderAPI(CheckmkAPI):
         changes = []
 
         if desired_attributes.get("update_attributes"):
-            merged_attributes = dict_merge(
+            merged_attributes, update_attributes = merge_update_attributes(
                 current_attributes, desired_attributes.get("update_attributes")
             )
 
@@ -417,7 +421,7 @@ class FolderAPI(CheckmkAPI):
                     changes.append("update attributes: %s" % json.dumps(m_c))
                 except Exception as e:
                     changes.append("update attributes")
-                desired_attributes["update_attributes"] = merged_attributes
+                desired_attributes["update_attributes"] = update_attributes
 
         if desired_attributes.get(
             "attributes"
