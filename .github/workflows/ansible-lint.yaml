@@ -11,19 +11,19 @@ on:
   workflow_dispatch:
   workflow_call:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
 
   push:
     paths:
-      - 'roles/**'
-      - 'playbooks/**'
-      - 'tests/**'
-      - '.github/workflows/ansible-lint.yaml'
+      - "roles/**"
+      - "playbooks/**"
+      - "tests/**"
+      - ".github/workflows/ansible-lint.yaml"
   pull_request:
     paths:
-      - 'roles/**'
-      - 'playbooks/**'
-      - 'tests/**'
+      - "roles/**"
+      - "playbooks/**"
+      - "tests/**"
 
 jobs:
 
@@ -43,7 +43,7 @@ jobs:
           enable-cache: true
           github-token: ${{ github.token }}
           working-directory: ./ansible_collections/checkmk/general
-          python-version: '3.13'
+          python-version: "3.13"
 
       - name: "Install Dependencies."
         run: uv sync --locked
@@ -78,7 +78,7 @@ jobs:
           enable-cache: true
           github-token: ${{ github.token }}
           working-directory: ./ansible_collections/checkmk/general
-          python-version: '3.13'
+          python-version: "3.13"
 
       - name: "Install Dependencies."
         run: uv sync --locked

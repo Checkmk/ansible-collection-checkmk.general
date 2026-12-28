@@ -10,7 +10,7 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   pull_request:
     branches:
       - main
@@ -18,16 +18,16 @@ on:
     types:
       - opened
     paths:
-      - 'plugins/lookup/activation.py'
-      - 'plugins/lookup/activations.py'
+      - "plugins/lookup/activation.py"
+      - "plugins/lookup/activations.py"
   push:
     paths:
-      - '.github/workflows/ans-int-test-lkp-activation.yaml'
-      - 'plugins/lookup/activation.py'
-      - 'plugins/lookup/activations.py'
-      - 'plugins/module_utils/**'
-      - 'tests/integration/targets/setup_checkmk/**'
-      - 'tests/integration/targets/lookup_activation/**'
+      - ".github/workflows/ans-int-test-lkp-activation.yaml"
+      - "plugins/lookup/activation.py"
+      - "plugins/lookup/activations.py"
+      - "plugins/module_utils/**"
+      - "tests/integration/targets/setup_checkmk/**"
+      - "tests/integration/targets/lookup_activation/**"
 
 jobs:
 

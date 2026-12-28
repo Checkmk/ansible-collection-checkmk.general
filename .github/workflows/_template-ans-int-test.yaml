@@ -31,16 +31,16 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - {ansible: stable-2.16, python: '3.12', core: 'ansible-core~=2.16.0'}
-          - {ansible: stable-2.19, python: '3.12', core: 'ansible-core~=2.19.0'}
-          - {ansible: stable-2.19, python: '3.13', core: 'ansible-core~=2.19.0'}
-          - {ansible: stable-2.20, python: '3.12', core: 'ansible-core~=2.20.0'}
-          - {ansible: stable-2.20, python: '3.13', core: 'ansible-core~=2.20.0'}
-          - {ansible: stable-2.20, python: '3.14', core: 'ansible-core~=2.20.0'}
-          - {ansible: stable-2.21, python: '3.12', core: 'ansible-core~=2.21.0'}
-          - {ansible: stable-2.21, python: '3.13', core: 'ansible-core~=2.21.0'}
-          - {ansible: stable-2.21, python: '3.14', core: 'ansible-core~=2.21.0'}
-          - {ansible: devel, python: '3.13', core: 'https://github.com/ansible/ansible/archive/devel.tar.gz'}
+          - {ansible: stable-2.16, python: "3.12", core: "ansible-core~=2.16.0"}
+          - {ansible: stable-2.19, python: "3.12", core: "ansible-core~=2.19.0"}
+          - {ansible: stable-2.19, python: "3.13", core: "ansible-core~=2.19.0"}
+          - {ansible: stable-2.20, python: "3.12", core: "ansible-core~=2.20.0"}
+          - {ansible: stable-2.20, python: "3.13", core: "ansible-core~=2.20.0"}
+          - {ansible: stable-2.20, python: "3.14", core: "ansible-core~=2.20.0"}
+          - {ansible: stable-2.21, python: "3.12", core: "ansible-core~=2.21.0"}
+          - {ansible: stable-2.21, python: "3.13", core: "ansible-core~=2.21.0"}
+          - {ansible: stable-2.21, python: "3.14", core: "ansible-core~=2.21.0"}
+          - {ansible: devel, python: "3.13", core: "https://github.com/ansible/ansible/archive/devel.tar.gz"}
 
     services:
       testsite:

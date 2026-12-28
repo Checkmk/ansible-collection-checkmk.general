@@ -106,58 +106,76 @@ We urge you to run the following tests locally as applicable, so the turnaround 
 If you are developing a plugin or module yourself, try to create unit and integration tests for them as well.
 You can refer to existing tests as inspiration.
 
+### Container runtime
+
+We recommend [Podman](https://podman.io/) for running the tests locally. Our development
+environment (see `Vagrantfile`) and the Molecule scenarios of our roles are built on it.
+Podman runs rootless, so you do not need `sudo` or a privileged daemon.
+
+Despite its name, the `--docker` option of `ansible-test` works with Podman as well:
+`ansible-test` detects Podman automatically if Docker is not installed. If both are
+installed, it prefers Docker, unless you set `ANSIBLE_TEST_PREFER_PODMAN=1`.
+
+Docker works too and is what our CI uses. Keep in mind that by default, Docker requires
+root privileges or membership in the `docker` group. If you run `ansible-test` with
+`sudo`, you are working in another environment and might need to install the Python
+requirements for Ansible there.
+
+> **Note**: Rootless Podman limits the number of processes per container (`pids_limit = 2048`
+> by default). The integration tests run a full Checkmk site inside a systemd container,
+> which is then capped at about 300 tasks and fails with errors such as `Cannot fork` or
+> `500 Internal Server Error`. Lift the limit in `~/.config/containers/containers.conf`:
+>
+>     [containers]
+>     pids_limit = 0
+
 ### Sanity
 
-[Ansible Sanity Tests](https://docs.ansible.com/ansible/latest/dev_guide/testing_sanity.html) enforce Ansible coding standards and requirements facilitating static code analysis. The `ansible-test` tool typically comes along with your Ansible installation (e.g. if you use the `requirements.txt` of this project).
-We recommend using the `--docker` option, so you get the best results, as that uses a Docker image crafted and maintained by the Ansible project.
-
-> **Caution**: By default, Docker containers cannot be run as an unprivileged user! Depending on your setup you need to allow your user to run containers, or run `ansible-test` with `sudo`. Keep in mind, that with the latter you are running in another environment and might need to take care of installing the Python requirements for Ansible.
+[Ansible Sanity Tests](https://docs.ansible.com/ansible/latest/dev_guide/testing_sanity.html) enforce Ansible coding standards and requirements facilitating static code analysis. The `ansible-test` tool typically comes along with your Ansible installation.
+We recommend using the `--docker` option (see [Container runtime](#container-runtime)), so you get the best results, as that uses a container image crafted and maintained by the Ansible project.
 
 To run the tests locally, use the following command in the project root:
 
-    ansible-test sanity --docker
+    uv run ansible-test sanity --docker
 
 You can also run a subset by mentioning them as follows. See `ansible-test sanity --list-tests` for available tests. We strongly recommend to run all tests though.
 
-    ansible-test sanity $TEST_CASE --docker
+    uv run ansible-test sanity $TEST_CASE --docker
 
 ### Integration
 
-[Ansible Integration Tests](https://docs.ansible.com/ansible/latest/dev_guide/testing_integration.html) run test cases created by the maintainers of the respective modules, to ensure the collection actually does what is intended. The `ansible-test` tool typically comes along with your Ansible installation (e.g. if you use the `requirements.txt` of this project).
-We strongly recommend using the `--docker` option, so you do not modify your local system with these tests.
-
-> **Caution**: By default, Docker containers cannot be run as an unprivileged user! Depending on your setup you need to allow your user to run containers, or run `ansible-test` with `sudo`. Keep in mind, that with the latter you are running in another environment and might need to take care of installing the Python requirements for Ansible.
+[Ansible Integration Tests](https://docs.ansible.com/ansible/latest/dev_guide/testing_integration.html) run test cases created by the maintainers of the respective modules, to ensure the collection actually does what is intended. The `ansible-test` tool typically comes along with your Ansible installation.
+We strongly recommend using the `--docker` option (see [Container runtime](#container-runtime)), so you do not modify your local system with these tests.
 
 To run all tests locally, use the following command in the project root:
 
-    ansible-test integration --docker
+    uv run ansible-test integration --docker
 
 You can also run a subset by mentioning them as follows. See `tests/integration/targets` for potential test targets.
 
-    ansible-test integration $TEST_CASE --docker
+    uv run ansible-test integration $TEST_CASE --docker
 
 ### Unit
 
-[Ansible Unit Tests](https://docs.ansible.com/ansible/latest/dev_guide/testing_units.html) run unit tests created by the maintainers of the respective modules, to ensure the code works as intended. The `ansible-test` tool typically comes along with your Ansible installation (e.g. if you use the `requirements.txt` of this project).
-We strongly recommend using the `--docker` option, so you do not modify your local system with these tests.
-
-> **Caution**: By default, Docker containers cannot be run as an unprivileged user! Depending on your setup you need to allow your user to run containers, or run `ansible-test` with `sudo`. Keep in mind, that with the latter you are running in another environment and might need to take care of installing the Python requirements for Ansible.
+[Ansible Unit Tests](https://docs.ansible.com/ansible/latest/dev_guide/testing_units.html) run unit tests created by the maintainers of the respective modules, to ensure the code works as intended. The `ansible-test` tool typically comes along with your Ansible installation.
+We strongly recommend using the `--docker` option (see [Container runtime](#container-runtime)), so you do not modify your local system with these tests.
 
 To run all tests locally, use the following command in the project root:
 
-    ansible-test units --docker
+    uv run ansible-test units --docker
 
 You can also run a subset by mentioning them as follows. See `tests/unit/plugins` for potential test targets.
 
-    ansible-test units --docker tests/unit/plugins/inventory/test_checkmk.py
+    uv run ansible-test units tests/unit/plugins/inventory/test_checkmk.py --docker
 
 ### Molecule
 
-To test our roles, we use [Molecule](https://www.jeffgeerling.com/blog/2018/testing-your-ansible-roles-molecule). It can be installed using the `requirements.txt` in this project or manually. The tests are crafted by the maintainers of the respective role to reflect real world scenarios a role would be used in. To run the tests, you need to navigate to the role directory and choose a scenario. At the time of writing those are named after the supported Checkmk versions: `2.2.0`and `2.3.0`.
+To test our roles, we use [Molecule](https://www.jeffgeerling.com/blog/2018/testing-your-ansible-roles-molecule) with the Podman driver, so Podman needs to be installed (see [Container runtime](#container-runtime)). Molecule is installed with the other development tools by `uv sync`. The tests are crafted by the maintainers of the respective role to reflect real world scenarios a role would be used in. To run the tests, you need to navigate to the role directory and choose a scenario. They are named after the supported Checkmk versions: `2.3`, `2.4` and `2.5`. The `default` scenario points to the newest one.
 
     cd roles/server/
-    molecule test -s 2.2.0
-    molecule test -s 2.3.0
+    uv run molecule test -s 2.3
+    uv run molecule test -s 2.4
+    uv run molecule test -s 2.5
 
 ## Releasing this collection
 

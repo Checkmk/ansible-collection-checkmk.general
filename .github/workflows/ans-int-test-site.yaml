@@ -10,7 +10,7 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   pull_request:
     branches:
       - main
@@ -18,14 +18,14 @@ on:
     types:
       - opened
     paths:
-      - 'plugins/modules/site.py'
+      - "plugins/modules/site.py"
   push:
     paths:
-      - '.github/workflows/ans-int-test-site.yaml'
-      - 'plugins/modules/site.py'
-      - 'plugins/module_utils/**'
-      - 'tests/integration/targets/setup_checkmk/**'
-      - 'tests/integration/targets/site/**'
+      - ".github/workflows/ans-int-test-site.yaml"
+      - "plugins/modules/site.py"
+      - "plugins/module_utils/**"
+      - "tests/integration/targets/setup_checkmk/**"
+      - "tests/integration/targets/site/**"
 
 jobs:
 

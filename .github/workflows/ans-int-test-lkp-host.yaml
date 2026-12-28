@@ -10,7 +10,7 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   pull_request:
     branches:
       - main
@@ -18,16 +18,16 @@ on:
     types:
       - opened
     paths:
-      - 'plugins/lookup/host.py'
-      - 'plugins/lookup/hosts.py'
+      - "plugins/lookup/host.py"
+      - "plugins/lookup/hosts.py"
   push:
     paths:
-      - '.github/workflows/ans-int-test-lkp-host.yaml'
-      - 'plugins/lookup/host.py'
-      - 'plugins/lookup/hosts.py'
-      - 'plugins/module_utils/**'
-      - 'tests/integration/targets/setup_checkmk/**'
-      - 'tests/integration/targets/lookup_host/**'
+      - ".github/workflows/ans-int-test-lkp-host.yaml"
+      - "plugins/lookup/host.py"
+      - "plugins/lookup/hosts.py"
+      - "plugins/module_utils/**"
+      - "tests/integration/targets/setup_checkmk/**"
+      - "tests/integration/targets/lookup_host/**"
 
 jobs:
 

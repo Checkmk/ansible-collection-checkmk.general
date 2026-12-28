@@ -12,23 +12,23 @@ on:
   workflow_dispatch:
   workflow_call:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: "0 0 * * 0"
   push:
     paths-ignore:
-      - '.github/ISSUE_TEMPLATE/*'
-      - 'docs/**'
-      - 'changelogs/**'
-      - '**.md'
-      - '**.rst'
-      - 'roles/**'
+      - ".github/ISSUE_TEMPLATE/*"
+      - "docs/**"
+      - "changelogs/**"
+      - "**.md"
+      - "**.rst"
+      - "roles/**"
   pull_request:
     paths-ignore:
-      - '.github/ISSUE_TEMPLATE/*'
-      - 'docs/**'
-      - 'changelogs/**'
-      - '**.md'
-      - '**.rst'
-      - 'roles/**'
+      - ".github/ISSUE_TEMPLATE/*"
+      - "docs/**"
+      - "changelogs/**"
+      - "**.md"
+      - "**.rst"
+      - "roles/**"
 
 jobs:
 
@@ -39,13 +39,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {ansible: stable-2.16, python: '3.12', core: 'ansible-core~=2.16.0'}
-          - {ansible: stable-2.17, python: '3.12', core: 'ansible-core~=2.17.0'}
-          - {ansible: stable-2.18, python: '3.13', core: 'ansible-core~=2.18.0'}
-          - {ansible: stable-2.19, python: '3.13', core: 'ansible-core~=2.19.0'}
-          - {ansible: stable-2.20, python: '3.13', core: 'ansible-core~=2.20.0'}
-          - {ansible: stable-2.21, python: '3.13', core: 'ansible-core~=2.21.0'}
-          - {ansible: devel, python: '3.13', core: 'https://github.com/ansible/ansible/archive/devel.tar.gz'}
+          - {ansible: stable-2.16, python: "3.12", core: "ansible-core~=2.16.0"}
+          - {ansible: stable-2.17, python: "3.12", core: "ansible-core~=2.17.0"}
+          - {ansible: stable-2.18, python: "3.13", core: "ansible-core~=2.18.0"}
+          - {ansible: stable-2.19, python: "3.13", core: "ansible-core~=2.19.0"}
+          - {ansible: stable-2.20, python: "3.13", core: "ansible-core~=2.20.0"}
+          - {ansible: stable-2.21, python: "3.13", core: "ansible-core~=2.21.0"}
+          - {ansible: devel, python: "3.13", core: "https://github.com/ansible/ansible/archive/devel.tar.gz"}
 
     steps:
 

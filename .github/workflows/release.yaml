@@ -98,7 +98,7 @@ jobs:
           branch: changelogs-docs-update-${{ steps.current_version.outputs.version }}
           base: devel
           delete-branch: true
-          title: '[Auto] Update changelogs and docs upon release'
+          title: "[Auto] Update changelogs and docs upon release"
           body: |
             Changelogs and docs updated during *${{ steps.current_version.outputs.version }}* release.
           assignees: robin-checkmk
