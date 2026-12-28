@@ -1,0 +1,4 @@
+bugfixes:
+  - Host and Folder modules - With ``extended_functionality``, send only the attributes
+    requested in ``update_attributes`` while preserving nested values. This avoids
+    resubmitting incomplete SNMP or IPMI credentials after Checkmk Werk 20077.

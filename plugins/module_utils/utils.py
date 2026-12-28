@@ -11,6 +11,7 @@ from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
 from ansible.module_utils.basic import env_fallback
+from ansible.module_utils.common.dict_transformations import dict_merge
 from ansible_collections.checkmk.general.plugins.module_utils.types import RESULT
 
 
@@ -101,6 +102,29 @@ def normalize_folder(folder):
     while "//" in folder:
         folder = folder.replace("//", "/")
     return folder.rstrip("/") or "/"
+
+
+def merge_update_attributes(current, requested):
+    """Return the full state for comparison and only the requested trees for PUT.
+
+    Since Checkmk Werk #20077, unrelated credentials from GET lack the secrets
+    required for PUT.
+    """
+    # SNMP credential types have different fields that must not be mixed.
+    base = current.copy()
+    for key in ("snmp_community", "management_snmp_community"):
+        old = current.get(key)
+        new = requested.get(key)
+        if (
+            isinstance(old, dict)
+            and isinstance(new, dict)
+            and "type" in new
+            and new["type"] != old.get("type")
+        ):
+            del base[key]
+
+    merged = dict_merge(base, requested)
+    return merged, {key: merged[key] for key in requested}
 
 
 def merge_results(results):

@@ -1,0 +1,38 @@
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+name: Host and Folder Module Unit Tests
+
+permissions:
+  contents: read
+
+"on":
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 0"
+  pull_request:
+    branches:
+      - main
+      - devel
+    paths:
+      - ".github/workflows/ans-unit-test-host-folder.yaml"
+      - "plugins/modules/host.py"
+      - "plugins/modules/folder.py"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/modules/test_host_folder_attributes.py"
+  push:
+    paths:
+      - ".github/workflows/ans-unit-test-host-folder.yaml"
+      - "plugins/modules/host.py"
+      - "plugins/modules/folder.py"
+      - "plugins/module_utils/**"
+      - "tests/unit/plugins/modules/test_host_folder_attributes.py"
+
+jobs:
+
+  units:
+    name: "Unit Tests"
+    uses: ./.github/workflows/_template-ans-unit-test.yaml
+    with:
+      testpath: tests/unit/plugins/modules/test_host_folder_attributes.py

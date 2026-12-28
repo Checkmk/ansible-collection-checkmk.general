@@ -51,6 +51,11 @@ options:
             - The update_attributes of your host as described in the API documentation.
               B(Attention! I(folder) should match the folder where host is residing)
               This will only update the given attributes.
+              With I(extended_functionality), nested values such as C(labels) are merged
+              with the current values. Changing the C(type) of C(snmp_community) or
+              C(management_snmp_community) replaces the entire credential block instead.
+              When updating credentials, supply all required secrets because Checkmk
+              omits them from GET responses.
               If you are using custom tags, make sure to prepend the attribute with C(tag_).
         type: raw
         required: false
@@ -345,13 +350,14 @@ etag:
 import json
 
 from ansible.module_utils.basic import AnsibleModule
-from ansible.module_utils.common.dict_transformations import dict_merge, recursive_diff
+from ansible.module_utils.common.dict_transformations import recursive_diff
 from ansible.module_utils.common.validation import check_type_list
 from ansible_collections.checkmk.general.plugins.module_utils.api import CheckmkAPI
 from ansible_collections.checkmk.general.plugins.module_utils.types import RESULT
 from ansible_collections.checkmk.general.plugins.module_utils.utils import (
     base_argument_spec,
     exit_module,
+    merge_update_attributes,
     normalize_folder,
 )
 from ansible_collections.checkmk.general.plugins.module_utils.version import (
@@ -568,7 +574,7 @@ class HostAPI(CheckmkAPI):
             )
 
         if desired_attributes.get("update_attributes"):
-            merged_attributes = dict_merge(
+            merged_attributes, update_attributes = merge_update_attributes(
                 current_attributes, desired_attributes.get("update_attributes")
             )
 
@@ -578,7 +584,7 @@ class HostAPI(CheckmkAPI):
                     changes.append("update attributes: %s" % json.dumps(m_c))
                 except Exception as e:
                     changes.append("update attributes")
-                desired_attributes["update_attributes"] = merged_attributes
+                desired_attributes["update_attributes"] = update_attributes
 
         if desired_attributes.get("remove_attributes"):
             tmp_remove_attributes = desired_attributes.get("remove_attributes")
