@@ -30,7 +30,13 @@ SNMP_V3 = {
 
 @pytest.fixture(autouse=True)
 def credentials(monkeypatch):
-    for key in ("API_USER", "API_SECRET", "AUTH_PASSWORD", "PRIVACY_PASSWORD"):
+    for key in (
+        "API_USER",
+        "API_SECRET",
+        "AUTH_PASSWORD",
+        "PRIVACY_PASSWORD",
+        "COMMUNITY",
+    ):
         monkeypatch.setenv("TEST_" + key, secrets.token_hex(16))
 
 
@@ -104,14 +110,44 @@ def test_update_sends_only_requested_attributes(plugin):
 
 
 @pytest.mark.parametrize("key", ["snmp_community", "management_snmp_community"])
-def test_explicit_snmp_update_omits_other_credentials(plugin, key):
+@pytest.mark.parametrize("include_type", [False, True])
+def test_explicit_snmp_update_omits_other_credentials(plugin, key, include_type):
     current = {"snmp_community": SNMP_V3, "management_snmp_community": SNMP_V3}
     passwords = {
         "auth_password": os.environ["TEST_AUTH_PASSWORD"],
         "privacy_password": os.environ["TEST_PRIVACY_PASSWORD"],
     }
+    if include_type:
+        passwords["type"] = SNMP_V3["type"]
     expected = _put(plugin, {key: dict(SNMP_V3, **passwords)})
     assert _run(plugin, current, {key: passwords}) == (expected, True)
+
+
+@pytest.mark.parametrize("key", ["snmp_community", "management_snmp_community"])
+def test_snmp_type_change_replaces_v3_with_community(plugin, key):
+    requested = {"type": "v1_v2_community", "community": os.environ["TEST_COMMUNITY"]}
+    expected = _put(plugin, {key: deepcopy(requested)})
+    assert _run(plugin, {key: SNMP_V3}, {key: requested}) == (expected, True)
+
+
+@pytest.mark.parametrize("key", ["snmp_community", "management_snmp_community"])
+@pytest.mark.parametrize("from_community", [True, False])
+def test_snmp_type_change_drops_community_or_privacy_fields(
+    plugin, key, from_community
+):
+    current = (
+        {"type": "v1_v2_community", "community": os.environ["TEST_COMMUNITY"]}
+        if from_community
+        else SNMP_V3
+    )
+    requested = {
+        "type": "v3_auth_no_privacy",
+        "auth_protocol": "SHA-2-256",
+        "security_name": "monitoring",
+        "auth_password": os.environ["TEST_AUTH_PASSWORD"],
+    }
+    expected = _put(plugin, {key: deepcopy(requested)})
+    assert _run(plugin, {key: current}, {key: requested}) == (expected, True)
 
 
 def test_disabled_extended_functionality_does_not_merge_labels(plugin):

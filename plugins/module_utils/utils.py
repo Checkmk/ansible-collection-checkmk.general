@@ -110,7 +110,20 @@ def merge_update_attributes(current, requested):
     Since Checkmk Werk #20077, unrelated credentials from GET lack the secrets
     required for PUT.
     """
-    merged = dict_merge(current, requested)
+    # SNMP credential types have different fields that must not be mixed.
+    base = current.copy()
+    for key in ("snmp_community", "management_snmp_community"):
+        old = current.get(key)
+        new = requested.get(key)
+        if (
+            isinstance(old, dict)
+            and isinstance(new, dict)
+            and "type" in new
+            and new["type"] != old.get("type")
+        ):
+            del base[key]
+
+    merged = dict_merge(base, requested)
     return merged, {key: merged[key] for key in requested}
 
 

@@ -1,0 +1,5 @@
+bugfixes:
+  - Host and Folder modules - Replace SNMP credentials when ``update_attributes``
+    changes the ``type`` of ``snmp_community`` or ``management_snmp_community``
+    with ``extended_functionality`` enabled. This prevents fields from the previous
+    credential type from being sent to the REST API.

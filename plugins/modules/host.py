@@ -52,8 +52,10 @@ options:
               B(Attention! I(folder) should match the folder where host is residing)
               This will only update the given attributes.
               With I(extended_functionality), nested values such as C(labels) are merged
-              with the current values. When updating credentials, supply all required
-              secrets because Checkmk omits them from GET responses.
+              with the current values. Changing the C(type) of C(snmp_community) or
+              C(management_snmp_community) replaces the entire credential block instead.
+              When updating credentials, supply all required secrets because Checkmk
+              omits them from GET responses.
               If you are using custom tags, make sure to prepend the attribute with C(tag_).
         type: raw
         required: false

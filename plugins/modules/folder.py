@@ -53,8 +53,10 @@ options:
             - The update_attributes of your folder as described in the API documentation.
               This will only update the given attributes.
               With I(extended_functionality), nested values such as C(labels) are merged
-              with the current values. When updating credentials, supply all required
-              secrets because Checkmk omits them from GET responses.
+              with the current values. Changing the C(type) of C(snmp_community) or
+              C(management_snmp_community) replaces the entire credential block instead.
+              When updating credentials, supply all required secrets because Checkmk
+              omits them from GET responses.
               As of Check MK v2.2.0p7 and v2.3.0b1, simultaneous use of I(attributes),
               I(remove_attributes), and I(update_attributes) is no longer supported.
         type: raw
