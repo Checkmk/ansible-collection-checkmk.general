@@ -36,17 +36,15 @@ COMMON_PARAMS = {
 ROLE_GET_RESPONSE_200 = RESULT(
     http_code=200,
     msg="Role found, nothing changed.",
-    content=json.dumps(
-        {
-            "id": "test_role",
-            "extensions": {
-                "alias": "Test Role",
-                "permissions": ["general.use"],
-                "builtin": False,
-                "basedon": "user",
-            },
-        }
-    ).encode("utf-8"),
+    content=json.dumps({
+        "id": "test_role",
+        "extensions": {
+            "alias": "Test Role",
+            "permissions": ["general.use"],
+            "builtin": False,
+            "basedon": "user",
+        },
+    }).encode("utf-8"),
     etag="",
     failed=False,
     changed=False,
@@ -91,15 +89,13 @@ ROLE_DELETE_RESPONSE = RESULT(
 
 def _make_module_params(**overrides):
     params = dict(COMMON_PARAMS)
-    params.update(
-        {
-            "name": "test_role",
-            "title": None,
-            "based_on": None,
-            "permissions": None,
-            "state": "present",
-        }
-    )
+    params.update({
+        "name": "test_role",
+        "title": None,
+        "based_on": None,
+        "permissions": None,
+        "state": "present",
+    })
     params.update(overrides)
     return params
 
@@ -135,9 +131,10 @@ class TestConstants:
         assert "user" in BUILTIN_ROLES
         assert "guest" in BUILTIN_ROLES
         assert "agent_registration" in BUILTIN_ROLES
+        assert "no_permissions" in BUILTIN_ROLES
 
     def test_builtin_roles_length(self):
-        assert len(BUILTIN_ROLES) == 4
+        assert len(BUILTIN_ROLES) == 5
 
     def test_valid_permission_values(self):
         assert VALID_PERMISSION_VALUES == frozenset({"yes", "no", "default"})
