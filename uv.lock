@@ -337,7 +337,7 @@ wheels = [
 
 [[package]]
 name = "antsibull-docs"
-version = "2.29.2"
+version = "2.30.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -359,9 +359,9 @@ dependencies = [
     { name = "sphinx", version = "3.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
     { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/8f/7901e762174e669f5c68be103a2af8ce6005f27cd2076ff46cfe2fec52ba/antsibull_docs-2.29.2.tar.gz", hash = "sha256:c580fba3354591e4fbf7b68ca4f6871eea30554aa02f839ad9d27bdb1e23f1e3", size = 1986914, upload-time = "2026-11-25T20:21:40.929Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/0d/ca249b29b9662b4ba60a5d1c3b85a2e8a23095509a686ca7b8897a6051db/antsibull_docs-2.30.0.tar.gz", hash = "sha256:174e2ea2d22528ab62e43b2b03ac631e497c0de5d5d96ba023932646e01b678d", size = 1990265, upload-time = "2026-12-23T12:13:44.269Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/01/9b6c15a30241b5c2016cb98661b40d1d02485f694e08af1770c4f9014cc7/antsibull_docs-2.29.2-py3-none-any.whl", hash = "sha256:d8deac4d744bc6b925ab0807d042dacc9881bba5c0fe4e3dff30bf8bb58ec2a7", size = 306288, upload-time = "2026-11-25T20:21:42.458Z" },
+    { url = "https://files.pythonhosted.org/packages/16/d0/324aa91e2d52aabdc5d3392840db7c2644ca36e15ec3ce07927af8e52e5b/antsibull_docs-2.30.0-py3-none-any.whl", hash = "sha256:12723fea560cc9f09bde5fe4f4ad15525ab2a777097f7eb3500f5d6b4c571d99", size = 305855, upload-time = "2026-12-23T12:13:41.876Z" },
 ]
 
 [[package]]
@@ -760,7 +760,7 @@ dev = [
 requires-dist = [
     { name = "ansible-lint", specifier = "==26.11.1" },
     { name = "antsibull-changelog", specifier = "==0.38.0" },
-    { name = "antsibull-docs", specifier = "==2.29.2" },
+    { name = "antsibull-docs", specifier = "==2.30.0" },
     { name = "molecule", specifier = "==26.12.0" },
     { name = "molecule-plugins", extras = ["podman"], specifier = "==26.11.0" },
     { name = "pywinrm", specifier = "==0.5.0" },
