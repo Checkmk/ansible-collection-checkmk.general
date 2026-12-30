@@ -623,7 +623,6 @@ class HostAPI(CheckmkAPI):
             else:
                 self.module.fail_json(
                     msg="ERROR: The parameter remove_attributes can be a list of strings or a dictionary!",
-                    exception=e,
                 )
 
         if self.extended_functionality:
